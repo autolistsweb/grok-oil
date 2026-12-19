@@ -23,6 +23,7 @@ export const SIGN_IN_PATH = "/login";
 
 /** Render children only when a user is present (real session, or the disabled-auth dev user). */
 export function SignedIn({ children }: { children: ReactNode }) {
+  const { user } = useCurrentUserState();
   return user ? <>{children}</> : null;
 }
 
